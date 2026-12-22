@@ -1,0 +1,107 @@
+# Clippy's C++ style. Visual Studio picks this file up for Format Document (Ctrl+K, Ctrl+D);
+# build.ps1 -Format applies it to every project source file.
+---
+Language: Cpp
+BasedOnStyle: Microsoft
+Standard: c++20
+ColumnLimit: 120
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+LineEnding: CRLF
+InsertNewlineAtEOF: true
+
+# Braces on their own line everywhere, except for lambdas, whose body opens at the end of the line.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: false
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: true
+  SplitEmptyRecord: true
+  SplitEmptyNamespace: true
+
+# Indentation. Namespace bodies start at column 0, and every closing brace says which namespace it ends.
+NamespaceIndentation: None
+FixNamespaceComments: true
+AccessModifierOffset: -4
+IndentCaseLabels: false
+IndentCaseBlocks: false
+IndentPPDirectives: None
+LambdaBodyIndentation: Signature
+
+# One-liners: only trivial accessors defined in a class, and short lambdas.
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortLambdasOnASingleLine: All
+AllowShortBlocksOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+
+# Line breaking
+AlignAfterOpenBracket: Align
+BinPackArguments: true
+BinPackParameters: true
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: NextLine
+ConstructorInitializerIndentWidth: 4
+BreakInheritanceList: BeforeColon
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BreakTemplateDeclarations: Yes
+BreakAfterReturnType: None
+BreakStringLiterals: false
+PenaltyReturnTypeOnItsOwnLine: 1000
+
+# const goes before the type it qualifies (const T&), C++/WinRT's generated signatures included.
+QualifierAlignment: Left
+
+# Spacing and alignment
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+Cpp11BracedListStyle: false
+SpaceBeforeParens: ControlStatements
+SpacesBeforeTrailingComments: 2
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+AlignConsecutiveMacros: Consecutive
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignEscapedNewlines: Left
+AlignOperands: Align
+
+# Comments are written by hand and stay exactly as written.
+ReflowComments: false
+
+# Includes are grouped by hand (pch.h, this file's header, project headers, system headers). Windows headers
+# depend on their order, so they are never re-sorted.
+SortIncludes: Never
+IncludeBlocks: Preserve
+SortUsingDeclarations: Never
+
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+MaxEmptyLinesToKeep: 1
+
+# doctest: suites are laid out like namespaces, test cases like functions, subcases like if-blocks.
+NamespaceMacros:
+  - TEST_SUITE
+Macros:
+  - TEST_CASE(name)=void TestCase()
+  - SUBCASE(name)=if (name)

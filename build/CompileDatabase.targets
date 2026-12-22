@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Each project's compile commands for clang-tidy (build.ps1 -Analyze ClangTidy). They come from Visual Studio's own
+     clang-tidy support (GetCompileCommands), so they carry the exact flags of the real build. build.ps1 imports this
+     file through ForceImportAfterCppTargets; the projects themselves never do. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- One item per distinct command line: Arguments holds the options, Files the sources compiled with them, and the
+       item itself is the directory the command runs in. -->
+  <Target Name="ClippyCompileCommands" DependsOnTargets="GetCompileCommands" Returns="@(ClippyCompileCommand)">
+    <ItemGroup>
+      <ClippyCompileCommand Include="@(CompileCommands->'%(WorkingDirectory)')" Arguments="%(CompileCommands.Identity)" />
+    </ItemGroup>
+  </Target>
+</Project>

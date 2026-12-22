@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Adapters">
+      <UniqueIdentifier>{81853d3f-6f6f-b8f4-8ef2-6ae1753bba4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{c0e3d990-a454-fd66-9da6-62f3f8af5931}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Generated Files">
+      <UniqueIdentifier>{b7fbc0ba-7b06-a383-0807-6f48e8362ee6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Host">
+      <UniqueIdentifier>{40a88bc2-bc2c-c067-cbf5-17998e3ea267}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shell">
+      <UniqueIdentifier>{de819755-6df3-3a24-47b3-4a258f8f8481}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views">
+      <UniqueIdentifier>{6ff47dd1-d04b-2192-f630-36e720bce3de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views\Popup">
+      <UniqueIdentifier>{0c5dcfd3-7187-5774-b8b4-c955d610c739}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views\Preview">
+      <UniqueIdentifier>{ad36c35c-a194-5c7e-b243-af9a002748f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Views\Settings">
+      <UniqueIdentifier>{41f69f54-0b15-545e-98db-f0cfdc6e3031}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Program.cpp" />
+    <ClCompile Include="App.xaml.cpp" />
+    <ClCompile Include="Adapters\WindowsTextRecognizer.cpp">
+      <Filter>Adapters</Filter>
+    </ClCompile>
+    <ClCompile Include="Adapters\WindowsHello.cpp">
+      <Filter>Adapters</Filter>
+    </ClCompile>
+    <ClCompile Include="Host\AppHost.cpp">
+      <Filter>Host</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\ClipboardMonitor.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\ForegroundTracker.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\GlobalHotkey.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\MenuTheme.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\MessageWindow.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\SingleInstance.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\PackageStartupTask.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\RunKeyStartup.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\SessionMonitor.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\TrayIcon.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Shell\TrayMenu.cpp">
+      <Filter>Shell</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\AppIconProvider.cpp">
+      <Filter>Views\Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\BitmapLoader.cpp">
+      <Filter>Views</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\ClipContextMenu.cpp">
+      <Filter>Views\Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\ClipItem.cpp">
+      <Filter>Views\Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Preview\ClipPreview.xaml.cpp">
+      <Filter>Views\Preview</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\ClipSearch.cpp">
+      <Filter>Views\Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Preview\FileRow.cpp">
+      <Filter>Views\Preview</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Settings\SettingsPage.xaml.cpp">
+      <Filter>Views\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\PopupWindow.xaml.cpp">
+      <Filter>Views\Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="App.xaml.h" />
+    <ClInclude Include="Adapters\WindowsTextRecognizer.h">
+      <Filter>Adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="Adapters\WindowsHello.h">
+      <Filter>Adapters</Filter>
+    </ClInclude>
+    <ClInclude Include="Host\AppHost.h">
+      <Filter>Host</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\ClipboardMonitor.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\ForegroundTracker.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\GlobalHotkey.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\MenuTheme.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\MessageWindow.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\SingleInstance.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\IStartupRegistration.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\PackageStartupTask.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\RunKeyStartup.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\SessionMonitor.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\TrayIcon.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Shell\TrayMenu.h">
+      <Filter>Shell</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\AppIconProvider.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\BitmapLoader.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\ClipContextMenu.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\ClipItem.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Preview\ClipPreview.xaml.h">
+      <Filter>Views\Preview</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\ClipSearch.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Preview\FileRow.h">
+      <Filter>Views\Preview</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\IPopupHost.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Settings\ISettingsHost.h">
+      <Filter>Views\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\WhileAlive.h">
+      <Filter>Views</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Settings\SettingsPage.xaml.h">
+      <Filter>Views\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\PopupWindow.xaml.h">
+      <Filter>Views\Popup</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Clippy.ico">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\ClippyPaused.ico">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Store\*.png">
+      <Filter>Assets</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="Views\Popup\ClipItem.idl">
+      <Filter>Views\Popup</Filter>
+    </Midl>
+    <Midl Include="Views\Preview\ClipPreview.idl">
+      <Filter>Views\Preview</Filter>
+    </Midl>
+    <Midl Include="Views\Popup\PopupWindow.idl">
+      <Filter>Views\Popup</Filter>
+    </Midl>
+    <Midl Include="Views\Settings\SettingsPage.idl">
+      <Filter>Views\Settings</Filter>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Package.appxmanifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\Popup\PopupWindow.xaml">
+      <Filter>Views\Popup</Filter>
+    </Page>
+    <Page Include="Views\Preview\ClipPreview.xaml">
+      <Filter>Views\Preview</Filter>
+    </Page>
+    <Page Include="Views\Settings\SettingsPage.xaml">
+      <Filter>Views\Settings</Filter>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Clippy.rc" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Clippy · Clippy/Package.appxmanifest
+
+    The Microsoft Store package, used only by the Store build (msbuild -p:ClippyStore=true). The build writes a copy
+    with the real identity: the version from VERSION, and the Name, Publisher and PublisherDisplayName that Partner
+    Center assigned (ClippyStoreName, ClippyStorePublisher, ClippyStorePublisherDisplayName). The values below are
+    placeholders for local builds.
+
+    Clippy is a full-trust desktop app: it listens to the clipboard, registers a global shortcut, shows a tray icon
+    and pastes into other apps, which needs runFullTrust.
+-->
+<Package
+    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+    IgnorableNamespaces="uap desktop rescap">
+
+    <Identity Name="Clippy" Publisher="CN=Clippy" Version="1.0.0.0" />
+
+    <Properties>
+        <DisplayName>Clippy</DisplayName>
+        <PublisherDisplayName>pukapy</PublisherDisplayName>
+        <Logo>Assets\Store\StoreLogo.png</Logo>
+        <Description>Everything you copy, encrypted and instantly searchable.</Description>
+    </Properties>
+
+    <Dependencies>
+        <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    </Dependencies>
+
+    <Resources>
+        <Resource Language="en-US" />
+    </Resources>
+
+    <Applications>
+        <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+            <uap:VisualElements
+                DisplayName="Clippy"
+                Description="Everything you copy, encrypted and instantly searchable."
+                BackgroundColor="transparent"
+                Square150x150Logo="Assets\Store\Square150x150Logo.png"
+                Square44x44Logo="Assets\Store\Square44x44Logo.png">
+                <uap:DefaultTile Wide310x150Logo="Assets\Store\Wide310x150Logo.png" />
+            </uap:VisualElements>
+            <Extensions>
+                <!-- "Start with Windows" (Shell/PackageStartupTask). On, like the installer's default; the switch in
+                     Clippy's settings and Windows Settings > Apps > Startup turn it off. -->
+                <desktop:Extension Category="windows.startupTask" Executable="Clippy.exe"
+                                   EntryPoint="Windows.FullTrustApplication">
+                    <desktop:StartupTask TaskId="ClippyStartup" Enabled="true" DisplayName="Clippy" />
+                </desktop:Extension>
+            </Extensions>
+        </Application>
+    </Applications>
+
+    <Capabilities>
+        <rescap:Capability Name="runFullTrust" />
+    </Capabilities>
+</Package>

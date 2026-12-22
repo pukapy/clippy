@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clippy: the WinUI 3 tray app (C++/WinRT).
+
+  Unpackaged and self-contained: the output folder carries its own copy of the Windows App SDK runtime, so
+  Clippy.exe runs on any Windows 10/11 x64 machine; the installer (installer/Clippy.iss) just copies that folder.
+  The Microsoft Store package is the same app packaged as MSIX: build with -p:ClippyStore=true (see "Store package"
+  below, and scripts/package.ps1).
+
+  NuGet packages use packages.config; restore with  msbuild Clippy.sln -t:restore -p:RestorePackagesConfig=true
+  (build.ps1 does this). The imports below are the ones Visual Studio would add; each component package of the
+  Windows App SDK 2.x metapackage is referenced individually because packages.config has no transitive restore.
+  Property names carry a "Clippy" prefix on purpose: C++/WinRT's own props define CppWinRTPackage.
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="NuGet package locations">
+    <ClippyPackagesDir>$(MSBuildThisFileDirectory)..\..\packages\</ClippyPackagesDir>
+    <ClippyWasdkVersion>2.7.2</ClippyWasdkVersion>
+    <ClippyCppWinRTDir>$(ClippyPackagesDir)Microsoft.Windows.CppWinRT.2.0.250303.1\</ClippyCppWinRTDir>
+    <ClippyWilDir>$(ClippyPackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\</ClippyWilDir>
+    <ClippySdkBuildToolsDir>$(ClippyPackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\</ClippySdkBuildToolsDir>
+    <ClippySdkBuildToolsMsixDir>$(ClippyPackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\</ClippySdkBuildToolsMsixDir>
+    <ClippyWebView2Dir>$(ClippyPackagesDir)Microsoft.Web.WebView2.1.0.3719.77\</ClippyWebView2Dir>
+    <ClippyWasdkBaseDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.Base.$(ClippyWasdkVersion)\</ClippyWasdkBaseDir>
+    <ClippyWasdkInteractiveDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.$(ClippyWasdkVersion)\</ClippyWasdkInteractiveDir>
+    <ClippyWasdkFoundationDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.Foundation.$(ClippyWasdkVersion)\</ClippyWasdkFoundationDir>
+    <ClippyWasdkWinUIDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.WinUI.$(ClippyWasdkVersion)\</ClippyWasdkWinUIDir>
+    <ClippyWasdkDWriteDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.DWrite.$(ClippyWasdkVersion)\</ClippyWasdkDWriteDir>
+    <ClippyWasdkRuntimeDir>$(ClippyPackagesDir)Microsoft.WindowsAppSDK.Runtime.$(ClippyWasdkVersion)\</ClippyWasdkRuntimeDir>
+  </PropertyGroup>
+  <Import Project="$(ClippySdkBuildToolsDir)build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('$(ClippySdkBuildToolsDir)build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="$(ClippySdkBuildToolsMsixDir)build\Microsoft.Windows.SDK.BuildTools.MSIX.props" Condition="Exists('$(ClippySdkBuildToolsMsixDir)build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" />
+  <Import Project="$(ClippyWasdkBaseDir)build\native\Microsoft.WindowsAppSDK.Base.props" Condition="Exists('$(ClippyWasdkBaseDir)build\native\Microsoft.WindowsAppSDK.Base.props')" />
+  <Import Project="$(ClippyWasdkInteractiveDir)build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props" Condition="Exists('$(ClippyWasdkInteractiveDir)build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" />
+  <Import Project="$(ClippyWasdkFoundationDir)build\native\Microsoft.WindowsAppSDK.Foundation.props" Condition="Exists('$(ClippyWasdkFoundationDir)build\native\Microsoft.WindowsAppSDK.Foundation.props')" />
+  <Import Project="$(ClippyWasdkWinUIDir)build\native\Microsoft.WindowsAppSDK.WinUI.props" Condition="Exists('$(ClippyWasdkWinUIDir)build\native\Microsoft.WindowsAppSDK.WinUI.props')" />
+  <Import Project="$(ClippyWasdkDWriteDir)build\Microsoft.WindowsAppSDK.DWrite.props" Condition="Exists('$(ClippyWasdkDWriteDir)build\Microsoft.WindowsAppSDK.DWrite.props')" />
+  <Import Project="$(ClippyWasdkRuntimeDir)build\native\Microsoft.WindowsAppSDK.Runtime.props" Condition="Exists('$(ClippyWasdkRuntimeDir)build\native\Microsoft.WindowsAppSDK.Runtime.props')" />
+  <Import Project="$(ClippyCppWinRTDir)build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('$(ClippyCppWinRTDir)build\native\Microsoft.Windows.CppWinRT.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{A2C4E6F8-1B3D-4E5F-9A7B-C8D9E0F1A2B3}</ProjectGuid>
+    <ProjectName>Clippy</ProjectName>
+    <RootNamespace>Clippy</RootNamespace>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>false</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion Condition=" '$(WindowsTargetPlatformVersion)' == '' ">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSDKVerifyTransitiveDependencies>false</WindowsAppSDKVerifyTransitiveDependencies>
+  </PropertyGroup>
+  <!-- Store package: the same self-contained app, packaged as MSIX for upload to Partner Center (which signs it). -->
+  <PropertyGroup Label="Store package" Condition="'$(ClippyStore)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <AppxPackage>true</AppxPackage>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <UapAppxPackageBuildMode>StoreUpload</UapAppxPackageBuildMode>
+    <AppxBundle>Never</AppxBundle>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <AppxPackageDir>$(MSBuildThisFileDirectory)..\..\dist\store\</AppxPackageDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\build\Common.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- Its own folder: the app ships with a few dozen Windows App SDK runtime files next to Clippy.exe. -->
+    <OutDir>$(ClippyRoot)bin\$(Platform)\$(Configuration)\$(ClippyFlavor)Clippy\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <!-- Program.cpp provides wWinMain (single-instance hand-off before XAML starts). -->
+      <PreprocessorDefinitions>DISABLE_XAML_GENERATED_MAIN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- The XAML compiler mirrors the Views\ feature folders under Generated Files; C++/WinRT's <Name>.g.h finds <Name>.xaml.g.h on the include path. -->
+      <AdditionalIncludeDirectories>$(ProjectDir);$(GeneratedFilesDir)Views\Popup;$(GeneratedFilesDir)Views\Preview;$(GeneratedFilesDir)Views\Settings;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup Label="XAML">
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="Views\Popup\PopupWindow.xaml" />
+    <Page Include="Views\Preview\ClipPreview.xaml" />
+    <Page Include="Views\Settings\SettingsPage.xaml" />
+  </ItemGroup>
+  <ItemGroup Label="WinRT types">
+    <Midl Include="Views\Popup\ClipItem.idl" />
+    <Midl Include="Views\Preview\ClipPreview.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>Views\Preview\ClipPreview.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="Views\Popup\PopupWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>Views\Popup\PopupWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="Views\Settings\SettingsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>Views\Settings\SettingsPage.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Adapters\WindowsTextRecognizer.h" />
+    <ClInclude Include="Adapters\WindowsHello.h" />
+    <ClInclude Include="Host\AppHost.h" />
+
+
+    <ClInclude Include="Shell\ClipboardMonitor.h" />
+    <ClInclude Include="Shell\ForegroundTracker.h" />
+    <ClInclude Include="Shell\GlobalHotkey.h" />
+    <ClInclude Include="Shell\MenuTheme.h" />
+    <ClInclude Include="Shell\MessageWindow.h" />
+    <ClInclude Include="Shell\SingleInstance.h" />
+    <ClInclude Include="Shell\IStartupRegistration.h" />
+    <ClInclude Include="Shell\PackageStartupTask.h" />
+    <ClInclude Include="Shell\RunKeyStartup.h" />
+    <ClInclude Include="Shell\SessionMonitor.h" />
+    <ClInclude Include="Shell\TrayIcon.h" />
+    <ClInclude Include="Shell\TrayMenu.h" />
+    <ClInclude Include="Views\Popup\AppIconProvider.h" />
+    <ClInclude Include="Views\BitmapLoader.h" />
+    <ClInclude Include="Views\Popup\ClipContextMenu.h" />
+    <ClInclude Include="Views\Popup\ClipItem.h" />
+    <ClInclude Include="Views\Preview\ClipPreview.xaml.h">
+      <DependentUpon>Views\Preview\ClipPreview.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\ClipSearch.h" />
+    <ClInclude Include="Views\Preview\FileRow.h" />
+    <ClInclude Include="Views\Popup\IPopupHost.h" />
+    <ClInclude Include="Views\Settings\ISettingsHost.h" />
+    <ClInclude Include="Views\WhileAlive.h" />
+    <ClInclude Include="Views\Settings\SettingsPage.xaml.h">
+      <DependentUpon>Views\Settings\SettingsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Views\Popup\PopupWindow.xaml.h">
+      <DependentUpon>Views\Popup\PopupWindow.xaml</DependentUpon>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Program.cpp" />
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Adapters\WindowsTextRecognizer.cpp" />
+    <ClCompile Include="Adapters\WindowsHello.cpp" />
+    <ClCompile Include="Host\AppHost.cpp" />
+    <ClCompile Include="Shell\ClipboardMonitor.cpp" />
+    <ClCompile Include="Shell\ForegroundTracker.cpp" />
+    <ClCompile Include="Shell\GlobalHotkey.cpp" />
+    <ClCompile Include="Shell\MenuTheme.cpp" />
+    <ClCompile Include="Shell\MessageWindow.cpp" />
+    <ClCompile Include="Shell\SingleInstance.cpp" />
+    <ClCompile Include="Shell\PackageStartupTask.cpp" />
+    <ClCompile Include="Shell\RunKeyStartup.cpp" />
+    <ClCompile Include="Shell\SessionMonitor.cpp" />
+    <ClCompile Include="Shell\TrayIcon.cpp" />
+    <ClCompile Include="Shell\TrayMenu.cpp" />
+    <ClCompile Include="Views\Popup\AppIconProvider.cpp" />
+    <ClCompile Include="Views\BitmapLoader.cpp" />
+    <ClCompile Include="Views\Popup\ClipContextMenu.cpp" />
+    <ClCompile Include="Views\Popup\ClipItem.cpp" />
+    <ClCompile Include="Views\Preview\ClipPreview.xaml.cpp">
+      <DependentUpon>Views\Preview\ClipPreview.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\ClipSearch.cpp" />
+    <ClCompile Include="Views\Preview\FileRow.cpp" />
+    <ClCompile Include="Views\Settings\SettingsPage.xaml.cpp">
+      <DependentUpon>Views\Settings\SettingsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Views\Popup\PopupWindow.xaml.cpp">
+      <DependentUpon>Views\Popup\PopupWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Clippy.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Image Include="Assets\Clippy.ico" />
+    <Image Include="Assets\ClippyPaused.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClippyCore\ClippyCore.vcxproj">
+      <Project>{6B1F2C3A-4D5E-4F60-8A71-92B3C4D5E6F1}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup Label="Store package">
+    <None Include="Package.appxmanifest" />
+  </ItemGroup>
+  <ItemGroup Label="Store package" Condition="'$(ClippyStore)' == 'true'">
+    <AppxManifest Include="$(IntDir)Package.appxmanifest" />
+    <Image Include="Assets\Store\*.png" />
+  </ItemGroup>
+  <!-- Writes the manifest the Store package is built from: the checked-in one with this build's version and, when
+       given, the identity Partner Center assigned to the app. -->
+  <Target Name="ClippyWriteStoreManifest" BeforeTargets="PrepareForBuild" Condition="'$(ClippyStore)' == 'true'">
+    <PropertyGroup>
+      <ClippyManifest>$(IntDir)Package.appxmanifest</ClippyManifest>
+      <ClippyManifestNamespace>&lt;Namespace Prefix='m' Uri='http://schemas.microsoft.com/appx/manifest/foundation/windows10' /&gt;&lt;Namespace Prefix='uap' Uri='http://schemas.microsoft.com/appx/manifest/uap/windows10' /&gt;</ClippyManifestNamespace>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntDir)" />
+    <Copy SourceFiles="Package.appxmanifest" DestinationFiles="$(ClippyManifest)" />
+    <XmlPoke XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Identity/@Version" Value="$(ClippyVersion).0" />
+    <XmlPoke Condition="'$(ClippyStoreName)' != ''" XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Identity/@Name" Value="$(ClippyStoreName)" />
+    <XmlPoke Condition="'$(ClippyStorePublisher)' != ''" XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Identity/@Publisher" Value="$(ClippyStorePublisher)" />
+    <XmlPoke Condition="'$(ClippyStorePublisherDisplayName)' != ''" XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Properties/m:PublisherDisplayName" Value="$(ClippyStorePublisherDisplayName)" />
+    <!-- The Store checks that the package's name matches the name reserved in Partner Center. -->
+    <XmlPoke Condition="'$(ClippyStoreDisplayName)' != ''" XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Properties/m:DisplayName" Value="$(ClippyStoreDisplayName)" />
+    <XmlPoke Condition="'$(ClippyStoreDisplayName)' != ''" XmlInputPath="$(ClippyManifest)" Namespaces="$(ClippyManifestNamespace)" Query="/m:Package/m:Applications/m:Application/uap:VisualElements/@DisplayName" Value="$(ClippyStoreDisplayName)" />
+  </Target>  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(ClippyWebView2Dir)build\native\Microsoft.Web.WebView2.targets" Condition="Exists('$(ClippyWebView2Dir)build\native\Microsoft.Web.WebView2.targets')" />
+    <Import Project="$(ClippyWilDir)build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(ClippyWilDir)build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+    <Import Project="$(ClippyCppWinRTDir)build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(ClippyCppWinRTDir)build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="$(ClippySdkBuildToolsDir)build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('$(ClippySdkBuildToolsDir)build\Microsoft.Windows.SDK.BuildTools.targets')" />
+    <Import Project="$(ClippySdkBuildToolsMsixDir)build\Microsoft.Windows.SDK.BuildTools.MSIX.targets" Condition="Exists('$(ClippySdkBuildToolsMsixDir)build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" />
+    <Import Project="$(ClippyWasdkBaseDir)build\native\Microsoft.WindowsAppSDK.Base.targets" Condition="Exists('$(ClippyWasdkBaseDir)build\native\Microsoft.WindowsAppSDK.Base.targets')" />
+    <Import Project="$(ClippyWasdkInteractiveDir)build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets" Condition="Exists('$(ClippyWasdkInteractiveDir)build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" />
+    <Import Project="$(ClippyWasdkFoundationDir)build\native\Microsoft.WindowsAppSDK.Foundation.targets" Condition="Exists('$(ClippyWasdkFoundationDir)build\native\Microsoft.WindowsAppSDK.Foundation.targets')" />
+    <Import Project="$(ClippyWasdkWinUIDir)build\native\Microsoft.WindowsAppSDK.WinUI.targets" Condition="Exists('$(ClippyWasdkWinUIDir)build\native\Microsoft.WindowsAppSDK.WinUI.targets')" />
+    <Import Project="$(ClippyWasdkDWriteDir)build\Microsoft.WindowsAppSDK.DWrite.targets" Condition="Exists('$(ClippyWasdkDWriteDir)build\Microsoft.WindowsAppSDK.DWrite.targets')" />
+    <Import Project="$(ClippyWasdkRuntimeDir)build\native\Microsoft.WindowsAppSDK.Runtime.targets" Condition="Exists('$(ClippyWasdkRuntimeDir)build\native\Microsoft.WindowsAppSDK.Runtime.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(ClippyWasdkWinUIDir)build\native\Microsoft.WindowsAppSDK.WinUI.targets')" Text="NuGet packages are missing. Run build.ps1, or: msbuild Clippy.sln -t:restore -p:RestorePackagesConfig=true" />
+  </Target>
+</Project>

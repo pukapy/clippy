@@ -1,0 +1,30 @@
+# Editor settings shared by Visual Studio, VS Code and others. C++ layout itself lives in .clang-format.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# MSBuild and other XML project files
+[*.{vcxproj,filters,props,targets,config,manifest}]
+indent_size = 2
+
+# Visual Studio writes solution files with tabs.
+[*.sln]
+indent_style = tab
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Third-party sources are kept exactly as published.
+[third_party/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

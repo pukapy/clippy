@@ -1,0 +1,5 @@
+# The repository's checks, minus misc-const-correctness: in the app, most locals are C++/WinRT objects, which are
+# reference handles. A const handle still changes the object it refers to (const muxc::Grid row; row.Children()...),
+# so the check's advice would mislead here.
+InheritParentConfig: true
+Checks: '-misc-const-correctness'

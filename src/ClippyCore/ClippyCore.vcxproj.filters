@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Foundation">
+      <UniqueIdentifier>{4b8d1bfd-8df3-48e3-a478-97f28c02824d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Security">
+      <UniqueIdentifier>{43047606-00bb-407f-9735-8f38cdb3387c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Domain">
+      <UniqueIdentifier>{941749ee-a490-4168-8f0d-84f74bd9e9fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Storage">
+      <UniqueIdentifier>{8f757212-89fb-4270-a449-669d0a5e7f40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Clipboard">
+      <UniqueIdentifier>{a5e1e35b-4a59-473b-993d-9f9460c7fe9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Imaging">
+      <UniqueIdentifier>{4032aed7-017b-42e0-8cf3-953e8aaefb36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Platform">
+      <UniqueIdentifier>{98c1f550-37d8-44a0-b907-9dafde21db2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Capture">
+      <UniqueIdentifier>{1b9c652a-f50d-45a1-87fe-bd0fb30488c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Paste">
+      <UniqueIdentifier>{1dfb4749-5939-49c4-a7c4-ee418f6be81e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Presentation">
+      <UniqueIdentifier>{94d66b99-d0d8-4622-8ac2-ab979ca03fba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Third party">
+      <UniqueIdentifier>{482b91c4-58ec-4104-a0cd-7950a98783f9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Capture\ITextRecognizer.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Capture\TextRecognitionService.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\AppPaths.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\InstanceIdentity.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Bytes.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Error.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Files.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Log.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Revocable.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\ScopeExit.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Text.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Foundation\Time.h">
+      <Filter>Foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\FileFacts.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\ShellActions.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\SettingsChoices.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\AppLock.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\Dpapi.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\HelloStatus.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\KeyVault.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\SecretKey.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\SecureRandom.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Security\Sha256.h">
+      <Filter>Security</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\Clip.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\ContentDetection.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\IAppIconCache.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\IClipRepository.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\ISettingsStore.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Domain\Settings.h">
+      <Filter>Domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\Database.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\HistoryStorage.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\Migrations.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\SqliteAppIconCache.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\SqliteClipRepository.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Storage\SqliteSettingsStore.h">
+      <Filter>Storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\ClipboardData.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\ClipboardFormats.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\ClipboardReader.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\ClipboardSnapshot.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\ClipboardWriter.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\FileDrop.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Clipboard\IClipboardWriter.h">
+      <Filter>Clipboard</Filter>
+    </ClInclude>
+    <ClInclude Include="Imaging\ImageCodec.h">
+      <Filter>Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="Imaging\Pixels.h">
+      <Filter>Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\AppIcon.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\ClipboardOwner.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\ComApartment.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\IInputSimulator.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\InputSimulator.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\PasteTarget.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Platform\ProcessInfo.h">
+      <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Capture\AppNameResolver.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Capture\CapturePolicy.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Capture\CaptureService.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Capture\ClipFactory.h">
+      <Filter>Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="Paste\ClipboardPayload.h">
+      <Filter>Paste</Filter>
+    </ClInclude>
+    <ClInclude Include="Paste\PasteMode.h">
+      <Filter>Paste</Filter>
+    </ClInclude>
+    <ClInclude Include="Paste\PasteService.h">
+      <Filter>Paste</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\ClipSummary.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\Formatting.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\Glyphs.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\LockMessages.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\PopupPlacement.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\ProductLinks.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Presentation\SearchKeys.h">
+      <Filter>Presentation</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Capture\TextRecognitionService.cpp">
+      <Filter>Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\AppPaths.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\InstanceIdentity.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\Error.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\Files.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\Log.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Foundation\Text.cpp">
+      <Filter>Foundation</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\FileFacts.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\ShellActions.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\SettingsChoices.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Security\AppLock.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="Security\Dpapi.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="Security\KeyVault.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="Security\SecureRandom.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="Security\Sha256.cpp">
+      <Filter>Security</Filter>
+    </ClCompile>
+    <ClCompile Include="Domain\ContentDetection.cpp">
+      <Filter>Domain</Filter>
+    </ClCompile>
+    <ClCompile Include="Domain\Settings.cpp">
+      <Filter>Domain</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\Database.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\HistoryStorage.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\Migrations.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\SqliteAppIconCache.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\SqliteClipRepository.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Storage\SqliteSettingsStore.cpp">
+      <Filter>Storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Clipboard\ClipboardData.cpp">
+      <Filter>Clipboard</Filter>
+    </ClCompile>
+    <ClCompile Include="Clipboard\ClipboardFormats.cpp">
+      <Filter>Clipboard</Filter>
+    </ClCompile>
+    <ClCompile Include="Clipboard\ClipboardReader.cpp">
+      <Filter>Clipboard</Filter>
+    </ClCompile>
+    <ClCompile Include="Clipboard\ClipboardWriter.cpp">
+      <Filter>Clipboard</Filter>
+    </ClCompile>
+    <ClCompile Include="Clipboard\FileDrop.cpp">
+      <Filter>Clipboard</Filter>
+    </ClCompile>
+    <ClCompile Include="Imaging\ImageCodec.cpp">
+      <Filter>Imaging</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\AppIcon.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\ClipboardOwner.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\InputSimulator.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\PasteTarget.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Platform\ProcessInfo.cpp">
+      <Filter>Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="Capture\AppNameResolver.cpp">
+      <Filter>Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="Capture\CapturePolicy.cpp">
+      <Filter>Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="Capture\CaptureService.cpp">
+      <Filter>Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="Capture\ClipFactory.cpp">
+      <Filter>Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="Paste\ClipboardPayload.cpp">
+      <Filter>Paste</Filter>
+    </ClCompile>
+    <ClCompile Include="Paste\PasteService.cpp">
+      <Filter>Paste</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\ClipSummary.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\Formatting.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\LockMessages.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\PopupPlacement.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="Presentation\SearchKeys.cpp">
+      <Filter>Presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\sqlite3mc\sqlite3mc_amalgamation.c">
+      <Filter>Third party</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

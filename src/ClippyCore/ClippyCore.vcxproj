@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clippy's core: domain, storage, clipboard and platform logic. No UI; everything here is unit-tested. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{6B1F2C3A-4D5E-4F60-8A71-92B3C4D5E6F1}</ProjectGuid>
+    <RootNamespace>ClippyCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\..\build\Common.props" />
+  </ImportGroup>
+  <ItemGroup>
+    <ClInclude Include="Capture\ITextRecognizer.h" />
+    <ClInclude Include="Capture\TextRecognitionService.h" />
+    <ClInclude Include="Foundation\AppPaths.h" />
+    <ClInclude Include="Foundation\Bytes.h" />
+    <ClInclude Include="Foundation\Error.h" />
+    <ClInclude Include="Foundation\Files.h" />
+    <ClInclude Include="Foundation\InstanceIdentity.h" />
+    <ClInclude Include="Foundation\Log.h" />
+    <ClInclude Include="Foundation\Revocable.h" />
+    <ClInclude Include="Foundation\ScopeExit.h" />
+    <ClInclude Include="Foundation\Text.h" />
+    <ClInclude Include="Foundation\Time.h" />
+    <ClInclude Include="Platform\FileFacts.h" />
+    <ClInclude Include="Platform\ShellActions.h" />
+    <ClInclude Include="Presentation\SettingsChoices.h" />
+    <ClInclude Include="Security\AppLock.h" />
+    <ClInclude Include="Security\Dpapi.h" />
+    <ClInclude Include="Security\HelloStatus.h" />
+    <ClInclude Include="Security\KeyVault.h" />
+    <ClInclude Include="Security\SecretKey.h" />
+    <ClInclude Include="Security\SecureRandom.h" />
+    <ClInclude Include="Security\Sha256.h" />
+    <ClInclude Include="Domain\Clip.h" />
+    <ClInclude Include="Domain\ContentDetection.h" />
+    <ClInclude Include="Domain\IAppIconCache.h" />
+    <ClInclude Include="Domain\IClipRepository.h" />
+    <ClInclude Include="Domain\ISettingsStore.h" />
+    <ClInclude Include="Domain\Settings.h" />
+    <ClInclude Include="Storage\Database.h" />
+    <ClInclude Include="Storage\HistoryStorage.h" />
+    <ClInclude Include="Storage\Migrations.h" />
+    <ClInclude Include="Storage\SqliteAppIconCache.h" />
+    <ClInclude Include="Storage\SqliteClipRepository.h" />
+    <ClInclude Include="Storage\SqliteSettingsStore.h" />
+    <ClInclude Include="Clipboard\ClipboardData.h" />
+    <ClInclude Include="Clipboard\ClipboardFormats.h" />
+    <ClInclude Include="Clipboard\ClipboardReader.h" />
+    <ClInclude Include="Clipboard\ClipboardSnapshot.h" />
+    <ClInclude Include="Clipboard\ClipboardWriter.h" />
+    <ClInclude Include="Clipboard\FileDrop.h" />
+    <ClInclude Include="Clipboard\IClipboardWriter.h" />
+    <ClInclude Include="Imaging\ImageCodec.h" />
+    <ClInclude Include="Imaging\Pixels.h" />
+    <ClInclude Include="Platform\AppIcon.h" />
+    <ClInclude Include="Platform\ClipboardOwner.h" />
+    <ClInclude Include="Platform\ComApartment.h" />
+    <ClInclude Include="Platform\IInputSimulator.h" />
+    <ClInclude Include="Platform\InputSimulator.h" />
+    <ClInclude Include="Platform\PasteTarget.h" />
+    <ClInclude Include="Platform\ProcessInfo.h" />
+    <ClInclude Include="Capture\AppNameResolver.h" />
+    <ClInclude Include="Capture\CapturePolicy.h" />
+    <ClInclude Include="Capture\CaptureService.h" />
+    <ClInclude Include="Capture\ClipFactory.h" />
+    <ClInclude Include="Paste\ClipboardPayload.h" />
+    <ClInclude Include="Paste\PasteMode.h" />
+    <ClInclude Include="Paste\PasteService.h" />
+    <ClInclude Include="Presentation\ClipSummary.h" />
+    <ClInclude Include="Presentation\Formatting.h" />
+    <ClInclude Include="Presentation\Glyphs.h" />
+    <ClInclude Include="Presentation\LockMessages.h" />
+    <ClInclude Include="Presentation\PopupPlacement.h" />
+    <ClInclude Include="Presentation\ProductLinks.h" />
+    <ClInclude Include="Presentation\SearchKeys.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Capture\TextRecognitionService.cpp" />
+    <ClCompile Include="Foundation\AppPaths.cpp" />
+    <ClCompile Include="Foundation\InstanceIdentity.cpp" />
+    <ClCompile Include="Foundation\Error.cpp" />
+    <ClCompile Include="Foundation\Files.cpp" />
+    <ClCompile Include="Foundation\Log.cpp" />
+    <ClCompile Include="Foundation\Text.cpp" />
+    <ClCompile Include="Platform\FileFacts.cpp" />
+    <ClCompile Include="Platform\ShellActions.cpp" />
+    <ClCompile Include="Presentation\SettingsChoices.cpp" />
+    <ClCompile Include="Security\AppLock.cpp" />
+    <ClCompile Include="Security\Dpapi.cpp" />
+    <ClCompile Include="Security\KeyVault.cpp" />
+    <ClCompile Include="Security\SecureRandom.cpp" />
+    <ClCompile Include="Security\Sha256.cpp" />
+    <ClCompile Include="Domain\ContentDetection.cpp" />
+    <ClCompile Include="Domain\Settings.cpp" />
+    <ClCompile Include="Storage\Database.cpp" />
+    <ClCompile Include="Storage\HistoryStorage.cpp" />
+    <ClCompile Include="Storage\Migrations.cpp" />
+    <ClCompile Include="Storage\SqliteAppIconCache.cpp" />
+    <ClCompile Include="Storage\SqliteClipRepository.cpp" />
+    <ClCompile Include="Storage\SqliteSettingsStore.cpp" />
+    <ClCompile Include="Clipboard\ClipboardData.cpp" />
+    <ClCompile Include="Clipboard\ClipboardFormats.cpp" />
+    <ClCompile Include="Clipboard\ClipboardReader.cpp" />
+    <ClCompile Include="Clipboard\ClipboardWriter.cpp" />
+    <ClCompile Include="Clipboard\FileDrop.cpp" />
+    <ClCompile Include="Imaging\ImageCodec.cpp" />
+    <ClCompile Include="Platform\AppIcon.cpp" />
+    <ClCompile Include="Platform\ClipboardOwner.cpp" />
+    <ClCompile Include="Platform\InputSimulator.cpp" />
+    <ClCompile Include="Platform\PasteTarget.cpp" />
+    <ClCompile Include="Platform\ProcessInfo.cpp" />
+    <ClCompile Include="Capture\AppNameResolver.cpp" />
+    <ClCompile Include="Capture\CapturePolicy.cpp" />
+    <ClCompile Include="Capture\CaptureService.cpp" />
+    <ClCompile Include="Capture\ClipFactory.cpp" />
+    <ClCompile Include="Paste\ClipboardPayload.cpp" />
+    <ClCompile Include="Paste\PasteService.cpp" />
+    <ClCompile Include="Presentation\ClipSummary.cpp" />
+    <ClCompile Include="Presentation\Formatting.cpp" />
+    <ClCompile Include="Presentation\LockMessages.cpp" />
+    <ClCompile Include="Presentation\PopupPlacement.cpp" />
+    <ClCompile Include="Presentation\SearchKeys.cpp" />
+  </ItemGroup>
+  <ItemGroup Label="Third party">
+    <ClCompile Include="..\..\third_party\sqlite3mc\sqlite3mc_amalgamation.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <SDLCheck>false</SDLCheck>
+      <AdditionalOptions>/utf-8</AdditionalOptions>
+      <PreprocessorDefinitions>SQLITE_ENABLE_FTS5;SQLITE_THREADSAFE=1;SQLITE_TEMP_STORE=3;SQLITE_SECURE_DELETE;SQLITE_OMIT_LOAD_EXTENSION;SQLITE_DQS=0;SQLITE_DEFAULT_FOREIGN_KEYS=1;SQLITE_DEFAULT_WAL_SYNCHRONOUS=1;SQLITE_LIKE_DOESNT_MATCH_BLOBS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

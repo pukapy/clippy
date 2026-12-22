@@ -1,0 +1,9 @@
+// The preview pane: the selected clip's full content and its details.
+namespace Clippy
+{
+    [default_interface]
+    runtimeclass ClipPreview : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        ClipPreview();
+    }
+}

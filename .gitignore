@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+packages/
+x64/
+ARM64/
+**/Generated Files/
+
+# Packages (scripts/package.ps1)
+dist/
+AppPackages/
+BundleArtifacts/
+
+# IDE
+.vs/
+*.user
+*.aps
+*.VC.db
+*.VC.opendb

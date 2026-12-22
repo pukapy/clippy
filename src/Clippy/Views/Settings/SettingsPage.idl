@@ -1,0 +1,9 @@
+// The settings page, shown inside the popup in place of the results.
+namespace Clippy
+{
+    [default_interface]
+    runtimeclass SettingsPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        SettingsPage();
+    }
+}

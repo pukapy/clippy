@@ -1,0 +1,8 @@
+# The repository's checks, minus four that misread doctest: its macros expand to static functions, global test
+# registrations and long test bodies, and REQUIRE guards an optional in a way the analysis cannot see.
+InheritParentConfig: true
+Checks: >-
+  -bugprone-unchecked-optional-access,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -misc-use-anonymous-namespace,
+  -readability-function-cognitive-complexity

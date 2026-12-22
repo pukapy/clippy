@@ -1,0 +1,138 @@
+# Every push to main and every pull request: check formatting, build, run the tests, build every package (installer,
+# portable zip, Microsoft Store), install and start each package to prove it works, and check the popup through UI
+# Automation. The packages and the UI test's screenshots are kept as artifacts for two weeks.
+#
+# Two advisory jobs run static analysis alongside: clang-tidy and MSVC code analysis. Their findings show up as
+# annotations, in the job summary and as an artifact; they never fail the workflow.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    name: Build, test and package
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: packages
+          key: nuget-${{ hashFiles('**/packages.config') }}
+
+      - name: Install clang-format
+        run: python -m pip install --disable-pip-version-check clang-format==20.1.8  # the version build.ps1 pins
+
+      - name: Build and test
+        run: ./build.ps1 -CheckFormat -Test
+
+      - name: Package
+        run: ./scripts/package.ps1 -Store
+
+      - name: Smoke-test the installer
+        run: ./scripts/test-installer.ps1 -Installer (Get-Item dist/*-setup-x64.exe).FullName
+
+      - name: Smoke-test the Store package
+        run: ./scripts/test-store-package.ps1 -PackageDir dist/store
+
+      - name: Test the popup
+        run: ./scripts/test-ui.ps1 -Screenshots dist/ui
+
+      - name: Keep the UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-${{ github.sha }}
+          retention-days: 14
+          path: dist/ui
+          if-no-files-found: ignore
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: clippy-${{ github.sha }}
+          retention-days: 14
+          path: |
+            dist/*-setup-x64.exe
+            dist/*-portable-x64.zip
+            dist/store/*.msixupload
+
+  clang-tidy:
+    name: clang-tidy (advisory)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # a pull request's merge commit and the base it merges into, to find the changed files
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: packages
+          key: nuget-${{ hashFiles('**/packages.config') }}
+
+      - name: Install clang-tidy
+        run: python -m pip install --disable-pip-version-check clang-tidy==20.1.0  # the version build.ps1 pins
+
+      # Pull requests: the files they change, with at most one app source per core (each takes minutes), so the job
+      # fits its time limit; the summary names any left out. main: all of ClippyCore, the tests and the tools.
+      - name: Analyze
+        run: |
+          if ('${{ github.event_name }}' -eq 'pull_request') {
+              ./build.ps1 -Analyze ClangTidy -ChangedSince HEAD^1 -MaxAppSources ([Environment]::ProcessorCount)
+          }
+          else {
+              ./build.ps1 -Analyze ClangTidy
+          }
+
+      - name: Keep the findings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: clang-tidy-${{ github.sha }}
+          retention-days: 14
+          path: obj/analysis-clang-tidy.txt
+
+  msvc-analysis:
+    name: MSVC code analysis (advisory)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: packages
+          key: nuget-${{ hashFiles('**/packages.config') }}
+
+      - name: Build and analyze
+        run: ./build.ps1 -Analyze Msvc
+
+      - name: Keep the findings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: msvc-analysis-${{ github.sha }}
+          retention-days: 14
+          path: obj/analysis-msvc.txt

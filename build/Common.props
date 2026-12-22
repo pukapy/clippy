@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings shared by every C++ project in the solution. Import after Microsoft.Cpp.props. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Repository root, independent of how the build was started (solution, single project, IDE). -->
+    <ClippyRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</ClippyRoot>
+
+    <!-- The Store build (-p:ClippyStore=true) packages the app as MSIX, so it gets folders of its own. -->
+    <ClippyFlavor Condition="'$(ClippyStore)' == 'true'">Store\</ClippyFlavor>
+    <OutDir>$(ClippyRoot)bin\$(Platform)\$(Configuration)\$(ClippyFlavor)</OutDir>
+    <IntDir>$(ClippyRoot)obj\$(Platform)\$(Configuration)\$(ClippyFlavor)$(ProjectName)\</IntDir>
+
+    <!-- The product version: MAJOR.MINOR.PATCH from the VERSION file, the one place a release changes it. -->
+    <ClippyVersion Condition="'$(ClippyVersion)' == ''">$([System.IO.File]::ReadAllText('$(ClippyRoot)VERSION').Trim())</ClippyVersion>
+    <ClippyVersionMajor>$(ClippyVersion.Split('.')[0])</ClippyVersionMajor>
+    <ClippyVersionMinor>$(ClippyVersion.Split('.')[1])</ClippyVersionMinor>
+    <ClippyVersionPatch>$(ClippyVersion.Split('.')[2])</ClippyVersionPatch>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level4</WarningLevel>
+      <!-- A warning in our code fails the build. Code we don't own is exempt: the third_party sources turn warnings and
+           /WX off in their project, and headers included with <...> (Windows SDK, C++/WinRT, WIL) are external. -->
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <!-- The Windows SDK declares only what the oldest supported Windows has: Windows 10 version 2004 (NTDDI_WIN10_VB,
+           build 19041), the app's WindowsTargetPlatformMinVersion. -->
+      <PreprocessorDefinitions>NOMINMAX;UNICODE;_UNICODE;_WIN32_WINNT=0x0A00;WINVER=0x0A00;NTDDI_VERSION=0x0A000008;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- /d1trimfile: source file names compiled into the binaries (__FILE__, std::source_location, which C++/WinRT
+           records for its errors) are relative to the repository, not the full path on the machine that built them. -->
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus /bigobj /d1trimfile:"$(ClippyRoot)\" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\src;$(MSBuildThisFileDirectory)..\third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <!-- For the same reason, a binary names its debug symbols by file name (Clippy.pdb), not by their full path on
+           the build machine. -->
+      <AdditionalOptions>/PDBALTPATH:%25_PDB%25 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- MSVC code analysis (build.ps1 -Analyze Msvc) reports its findings without failing the build: /WX keeps applying
+       to the compiler's own warnings only. -->
+  <ItemDefinitionGroup Condition="'$(RunCodeAnalysis)' == 'true' and '$(EnableMicrosoftCodeAnalysis)' != 'false'">
+    <ClCompile>
+      <AdditionalOptions>/analyze:WX- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Hybrid CRT, as the Windows App SDK's own binaries use it: the C++ runtime is linked in (/MT), the Universal CRT
+       that ships with Windows stays dynamic. Clippy.exe then needs no Visual C++ redistributable on the machine. -->
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <IgnoreSpecificDefaultLibraries>libucrtd.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <AdditionalDependencies>ucrtd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <IgnoreSpecificDefaultLibraries>libucrt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <AdditionalDependencies>ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Version.g.h carries the version into resource scripts (#include "Version.g.h"). Written only when it changes,
+       so an unchanged version never triggers a rebuild. -->
+  <ItemDefinitionGroup>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <Target Name="ClippyWriteVersionHeader" BeforeTargets="ResourceCompile">
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)Version.g.h" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="// Generated by the build from the VERSION file. Do not edit.;#pragma once;#define CLIPPY_VERSION_MAJOR $(ClippyVersionMajor);#define CLIPPY_VERSION_MINOR $(ClippyVersionMinor);#define CLIPPY_VERSION_PATCH $(ClippyVersionPatch);#define CLIPPY_VERSION_TEXT &quot;$(ClippyVersion)&quot;" />
+  </Target>
+</Project>

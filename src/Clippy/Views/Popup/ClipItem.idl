@@ -1,0 +1,22 @@
+// View model of one result row (bound with x:Bind in PopupWindow.xaml).
+namespace Clippy
+{
+    runtimeclass ClipItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        Int64 Id{ get; };
+        String Title{ get; };
+        String Subtitle{ get; };
+
+        // The tile on the left: a thumbnail or color swatch (TileBrush), else the app's icon, else a glyph.
+        String Glyph{ get; };
+        Boolean ShowGlyph{ get; };
+        Boolean ShowIcon{ get; };
+        Microsoft.UI.Xaml.Media.ImageSource Icon{ get; };
+        Microsoft.UI.Xaml.Media.Brush TileBrush{ get; };
+
+        Boolean IsPinned{ get; };
+
+        // What screen readers say for the row: its title and its subtitle.
+        String AccessibleName{ get; };
+    }
+}

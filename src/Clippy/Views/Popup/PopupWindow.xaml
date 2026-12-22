@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Clippy · Clippy/Views/PopupWindow.xaml
+
+    The search popup, top to bottom:
+      header   search field and kind filter, or the settings title with a way back
+      body     results list on the left, ClipPreview on the right (or an empty-state message), or the settings
+      footer   brand, clip count, keyboard hints for the selected clip, settings and the "..." menu
+
+    While Clippy's lock is on and nobody has unlocked it, the body shows only the lock screen, and the header goes.
+
+    Colors come from WinUI theme resources only, so light and dark mode work without any code.
+-->
+<Window
+    x:Class="Clippy.PopupWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Clippy"
+    Title="Clippy">
+
+    <!-- Frosted glass behind everything. -->
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid" Background="Transparent" KeyDown="OnRootKeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================================================ header -->
+        <Grid x:Name="HeaderBar" Grid.Row="0" MinHeight="58"
+              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1">
+            <Grid x:Name="SearchHeader" Padding="22,8,14,8" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <FontIcon Glyph="&#xE721;" FontSize="17" VerticalAlignment="Center"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <!-- A borderless, transparent search field: the whole header reads as one input. -->
+                <TextBox x:Name="SearchBox" Grid.Column="1" VerticalAlignment="Center"
+                         FontSize="19" Padding="0,8,0,8" MinHeight="0" BorderThickness="0"
+                         PlaceholderText="Search your clipboard…" IsSpellCheckEnabled="False"
+                         TextChanged="OnSearchTextChanged" PreviewKeyDown="OnSearchKeyDown">
+                    <TextBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                        <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                    </TextBox.Resources>
+                </TextBox>
+
+                <SelectorBar x:Name="FilterBar" Grid.Column="2" VerticalAlignment="Center" SelectionChanged="OnFilterChanged">
+                    <SelectorBarItem x:Name="FilterAll" Text="All" IsSelected="True" />
+                    <SelectorBarItem x:Name="FilterText" Text="Text" />
+                    <SelectorBarItem x:Name="FilterImages" Text="Images" />
+                    <SelectorBarItem x:Name="FilterFiles" Text="Files" />
+                    <SelectorBarItem x:Name="FilterPinned" Text="Pinned" />
+                </SelectorBar>
+            </Grid>
+
+            <StackPanel x:Name="SettingsHeader" Orientation="Horizontal" Spacing="10" Padding="12,8,14,8"
+                        Visibility="Collapsed">
+                <Button x:Name="BackButton" Width="36" Height="32" Padding="0" Background="Transparent"
+                        BorderThickness="0" VerticalAlignment="Center" ToolTipService.ToolTip="Back (Esc)"
+                        AutomationProperties.Name="Back" Click="OnBackClicked">
+                    <FontIcon Glyph="&#xE72B;" FontSize="15" />
+                </Button>
+                <TextBlock Text="Settings" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ============================================================ body -->
+        <Grid Grid.Row="1">
+            <Grid x:Name="ContentGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="370" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ListView x:Name="ClipList" Padding="0,6,0,6" SelectionMode="Single" IsTabStop="False"
+                          BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,1,0"
+                          SelectionChanged="OnSelectionChanged" Tapped="OnListTapped" DoubleTapped="OnListDoubleTapped"
+                          RightTapped="OnListRightTapped" ContainerContentChanging="OnContainerContentChanging">
+                    <!-- No item animations: results change on every keystroke and must feel instant. -->
+                    <ListView.ItemContainerTransitions>
+                        <TransitionCollection />
+                    </ListView.ItemContainerTransitions>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:ClipItem">
+                            <Grid Height="56" ColumnSpacing="12" Padding="2,0,4,0"
+                                  AutomationProperties.Name="{x:Bind AccessibleName}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="38" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Tile: thumbnail or color (TileBrush), else app icon, else a glyph. -->
+                                <Grid Width="38" Height="38" VerticalAlignment="Center">
+                                    <Border CornerRadius="9" BorderThickness="1"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
+                                    <Border CornerRadius="9" Background="{x:Bind TileBrush, Mode=OneWay}" />
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="16"
+                                              Visibility="{x:Bind ShowGlyph, Mode=OneWay}"
+                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Image Source="{x:Bind Icon, Mode=OneWay}" Width="22" Height="22"
+                                           Visibility="{x:Bind ShowIcon, Mode=OneWay}" />
+                                </Grid>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{x:Bind Title}" FontSize="13.5" MaxLines="1"
+                                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                               Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="11.5" MaxLines="1"
+                                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+
+                                <FontIcon Grid.Column="2" Glyph="&#xE718;" FontSize="12" VerticalAlignment="Center"
+                                          Visibility="{x:Bind IsPinned, Mode=OneWay}"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <local:ClipPreview x:Name="Preview" Grid.Column="1" />
+            </Grid>
+
+            <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Spacing="10" MaxWidth="380" Visibility="Collapsed">
+                <Border Width="64" Height="64" CornerRadius="16" HorizontalAlignment="Center"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                    <FontIcon x:Name="EmptyGlyph" Glyph="&#xE77F;" FontSize="28"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Border>
+                <TextBlock x:Name="EmptyTitle" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
+                           Margin="0,6,0,0" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                <TextBlock x:Name="EmptySubtitle" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"
+                           HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- The lock screen: Windows Hello's prompt opens over it right away; the button asks again. -->
+            <StackPanel x:Name="LockedState" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Spacing="10" MaxWidth="380" Visibility="Collapsed">
+                <Border Width="64" Height="64" CornerRadius="16" HorizontalAlignment="Center"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                    <FontIcon Glyph="&#xE72E;" FontSize="28" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Border>
+                <TextBlock Text="Clippy is locked" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
+                           Margin="0,6,0,0" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                <TextBlock x:Name="LockedMessage" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"
+                           HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Button x:Name="UnlockButton" HorizontalAlignment="Center" MinWidth="140" Margin="0,8,0,0"
+                        Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="Unlock with Windows Hello"
+                        Click="OnUnlockClicked">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE785;" FontSize="14" />
+                        <TextBlock Text="Unlock" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <local:SettingsPage x:Name="SettingsPane" Visibility="Collapsed" />
+        </Grid>
+
+        <!-- ============================================================ footer -->
+        <Grid Grid.Row="2" Padding="16,7,8,7" ColumnSpacing="12"
+              Background="{ThemeResource LayerOnAcrylicFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Border Width="20" Height="20" CornerRadius="6">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#8B5CF6" Offset="0" />
+                            <GradientStop Color="#3B82F6" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <FontIcon Glyph="&#xE77F;" FontSize="11" Foreground="White" />
+                </Border>
+                <TextBlock Text="Clippy" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                <TextBlock x:Name="StatusText" FontSize="12.5" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Border x:Name="PausedBadge" Visibility="Collapsed" CornerRadius="4" Padding="7,1,7,2"
+                        VerticalAlignment="Center" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+                    <TextBlock Text="Paused" FontSize="11.5" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                </Border>
+            </StackPanel>
+
+            <!-- Hints for the selected clip: PopupWindow shows the ones that apply to it. -->
+            <StackPanel x:Name="Hints" Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <StackPanel x:Name="PasteHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="↵" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock Text="Paste" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+                <StackPanel x:Name="PlainTextHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="⇧ ↵" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock Text="Plain text" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+                <StackPanel x:Name="OpenHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="Ctrl O" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock x:Name="OpenHintLabel" Text="Open" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+                <StackPanel x:Name="CopyHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="Ctrl ↵" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock Text="Copy" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+                <StackPanel x:Name="PinHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="Ctrl P" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock Text="Pin" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+                <StackPanel x:Name="DeleteHint" Orientation="Horizontal" Spacing="6">
+                    <Border Style="{StaticResource KeycapStyle}"><TextBlock Text="Del" Style="{StaticResource KeycapTextStyle}" /></Border>
+                    <TextBlock Text="Delete" Style="{StaticResource HintTextStyle}" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+                <Button x:Name="SupportButton" Width="32" Height="28" Padding="0" BorderThickness="0"
+                        Background="Transparent" ToolTipService.ToolTip="Clippy is free. Buy me a coffee"
+                        AutomationProperties.Name="Support Clippy" Click="OnSupportClicked">
+                    <FontIcon Glyph="&#xE00B;" FontSize="14" Foreground="#EC4899" />
+                </Button>
+                <Button x:Name="SettingsButton" Width="32" Height="28" Padding="0" BorderThickness="0"
+                        Background="Transparent" ToolTipService.ToolTip="Settings (Ctrl+,)"
+                        AutomationProperties.Name="Settings" Click="OnSettingsClicked">
+                    <FontIcon Glyph="&#xE713;" FontSize="14" />
+                </Button>
+                <Button x:Name="MoreButton" Width="32" Height="28" Padding="0" BorderThickness="0"
+                        Background="Transparent" ToolTipService.ToolTip="More" AutomationProperties.Name="More">
+                    <FontIcon Glyph="&#xE712;" FontSize="14" />
+                    <Button.Flyout>
+                        <MenuFlyout Placement="TopEdgeAlignedRight" Opening="OnMoreMenuOpening">
+                            <ToggleMenuFlyoutItem x:Name="PauseMenuItem" Text="Pause recording" Click="OnPauseClicked">
+                                <ToggleMenuFlyoutItem.Icon><FontIcon Glyph="&#xE769;" /></ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                            <MenuFlyoutItem Text="Settings" Click="OnSettingsClicked">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE713;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Support Clippy" Click="OnSupportClicked">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE00B;" Foreground="#EC4899" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Text="Quit Clippy" Click="OnQuitClicked">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE7E8;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
